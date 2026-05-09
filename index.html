@@ -1,0 +1,1124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Abhishek Choudhary</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #111;
+      --gray: #888;
+      --light: #f5f5f5;
+    }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(32px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to   { opacity: 1; }
+    }
+
+    @keyframes slideInRight {
+      from { opacity: 0; transform: translateX(40px); }
+      to   { opacity: 1; transform: translateX(0); }
+    }
+
+    .anim-fade-up {
+      opacity: 0;
+      animation: fadeUp 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .anim-fade-in {
+      opacity: 0;
+      animation: fadeIn 1s ease forwards;
+    }
+
+    .anim-slide-right {
+      opacity: 0;
+      animation: slideInRight 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* scroll-reveal — JS will add .revealed */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: #fff;
+      color: var(--black);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 2rem 4rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .nav-logo {
+      font-family: 'Georgia', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.9rem;
+      color: var(--black);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+      transition: opacity 0.2s;
+    }
+
+    .nav-links a:hover { opacity: 0.5; }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: calc(100vh - 88px);
+      padding: 0 4rem;
+      position: relative;
+      overflow: visible;
+    }
+
+    .hero-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-right: 4rem;
+      padding-bottom: 10rem;
+    }
+
+    .hero-headline {
+      font-family: 'Georgia', serif;
+      font-size: clamp(2rem, 3.5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      color: var(--black);
+      margin-bottom: 2rem;
+    }
+
+    .hero-links {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.85rem;
+      color: var(--black);
+    }
+
+    .hero-links a {
+      color: var(--black);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+
+    .hero-links a:hover { opacity: 0.5; }
+
+    .hero-links .sep {
+      color: var(--gray);
+    }
+
+    /* PHOTO */
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    .photo-container {
+      width: 100%;
+      height: 100%;
+      max-height: 80vh;
+      overflow: visible;
+      display: flex;
+      align-items: flex-start;
+    }
+
+    .photo-placeholder {
+      width: 100%;
+      height: 75vh;
+      background: var(--light);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--gray);
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.85rem;
+      gap: 0.75rem;
+      filter: grayscale(1);
+    }
+
+    .photo-placeholder svg {
+      width: 48px;
+      height: 48px;
+      opacity: 0.3;
+    }
+
+    .hero-photo {
+      width: 100%;
+      height: 75vh;
+      object-fit: contain;
+      object-position: bottom center;
+      display: block;
+      margin-top: 6rem;
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      padding: 3rem 4rem;
+      border-top: 1px solid #e8e8e8;
+      gap: 2rem;
+    }
+
+    .stat-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .stat-icon {
+      font-size: 1.4rem;
+      line-height: 1;
+      margin-bottom: 0.25rem;
+    }
+
+    .stat-title {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--black);
+      letter-spacing: 0.01em;
+    }
+
+    .stat-desc {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.78rem;
+      color: var(--gray);
+      line-height: 1.45;
+    }
+
+    /* ABOUT */
+    .about {
+      min-height: 100vh;
+      padding: 6rem 4rem;
+      border-top: 1px solid #e8e8e8;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .about-label {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 3rem;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      font-family: 'Georgia', serif;
+      font-size: clamp(1.05rem, 1.8vw, 1.25rem);
+      line-height: 1.8;
+      color: var(--black);
+      margin-bottom: 1.5rem;
+    }
+
+    .about-text p:last-child { margin-bottom: 0; }
+
+    .about-text .highlight {
+      border-left: 2px solid var(--black);
+      padding-left: 1.25rem;
+      font-style: italic;
+      color: var(--gray);
+      font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+      margin-top: 2rem;
+    }
+
+    .about-images {
+      height: 520px;
+    }
+
+    .about-img-tall {
+      width: 100%;
+      height: 100%;
+      background: #fff;
+      overflow: hidden;
+    }
+
+    .img-placeholder {
+      width: 100%;
+      height: 100%;
+      background: var(--light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #ccc;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      filter: grayscale(1);
+      transition: filter 0.3s;
+    }
+
+    .img-placeholder:hover { filter: grayscale(0.5); }
+
+    .img-placeholder img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    @media (max-width: 768px) {
+      .about { padding: 4rem 1.5rem; }
+      .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .about-images { height: 320px; }
+    }
+
+    /* JOURNEY */
+    .journey {
+      min-height: 100vh;
+      padding: 5rem 4rem 4rem;
+      border-top: 1px solid #e8e8e8;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .journey-label {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 2rem;
+      position: relative;
+      z-index: 2;
+    }
+
+    .journey-map {
+      position: relative;
+      flex: 1;
+      min-height: 480px;
+    }
+
+    .journey-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
+
+    .journey-path-line {
+      fill: none;
+      stroke: #ccc;
+      stroke-width: 2;
+      stroke-dasharray: 10 7;
+    }
+
+    .journey-path-progress {
+      fill: none;
+      stroke: var(--black);
+      stroke-width: 2;
+      stroke-dasharray: 10 7;
+      stroke-dashoffset: 9999;
+      transition: stroke-dashoffset 2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* milestone nodes */
+    .m-node {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      z-index: 3;
+      cursor: pointer;
+    }
+
+    .m-dot {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 2px solid var(--black);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--black);
+      transition: background 0.2s, color 0.2s, transform 0.2s;
+      position: relative;
+    }
+
+    .m-node:hover .m-dot,
+    .m-node.active .m-dot {
+      background: var(--black);
+      color: #fff;
+      transform: scale(1.15);
+    }
+
+    .m-year {
+      position: absolute;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.65rem;
+      color: var(--gray);
+      white-space: nowrap;
+      top: -1.4rem;
+      left: 50%;
+      transform: translateX(-50%);
+    }
+
+    .m-label {
+      position: absolute;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.62rem;
+      color: var(--black);
+      white-space: nowrap;
+      top: calc(100% + 0.5rem);
+      left: 50%;
+      transform: translateX(-50%);
+      opacity: 0.5;
+      transition: opacity 0.2s;
+    }
+
+    .m-node:hover .m-label,
+    .m-node.active .m-label {
+      opacity: 1;
+    }
+
+    /* detail card */
+    .journey-card {
+      position: fixed;
+      bottom: 2.5rem;
+      right: 2.5rem;
+      width: 320px;
+      background: #fff;
+      border: 1.5px solid var(--black);
+      padding: 1.75rem;
+      z-index: 100;
+      opacity: 0;
+      transform: translateY(12px);
+      pointer-events: none;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    .journey-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: all;
+    }
+
+    .card-label {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-title {
+      font-family: 'Georgia', serif;
+      font-size: 1.15rem;
+      color: var(--black);
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+
+    .card-body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.82rem;
+      color: var(--gray);
+      line-height: 1.65;
+    }
+
+    .card-close {
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 1rem;
+      color: var(--gray);
+      line-height: 1;
+    }
+
+    @media (max-width: 768px) {
+      .journey { padding: 4rem 1.5rem 2rem; }
+      .journey-card { right: 1rem; left: 1rem; width: auto; bottom: 1rem; }
+      .m-dot { width: 28px; height: 28px; font-size: 0.6rem; }
+    }
+
+    /* STACK */
+    .stack {
+      min-height: 100vh;
+      padding: 5rem 4rem;
+      border-top: 1px solid #e8e8e8;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .stack-label {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 2.5rem;
+    }
+
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: minmax(82px, auto);
+      grid-auto-flow: dense;
+      gap: 0.55rem;
+      flex: 1;
+    }
+
+    .b-card {
+      border: 1px solid #e0e0e0;
+      padding: 1rem 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      cursor: default;
+      transition: border-color 0.2s;
+      min-height: 82px;
+    }
+
+    .b-card:hover { border-color: var(--black); }
+
+    /* category backgrounds */
+    .cat-ai       { background: #fff;    border-color: #d8d8d8; }
+    .cat-frontend { background: #efefef; border-color: #d8d8d8; }
+    .cat-backend  { background: #e4e4e4; border-color: #d0d0d0; }
+    .cat-creative { background: #f7f5f2; border-color: #ddd; }
+    .cat-soft     { background: #e9e9e9; border-color: #d4d4d4; }
+    .cat-funny    { background: #f0f0f0; border-color: #d8d8d8; }
+
+    .cat-ai:hover, .cat-frontend:hover, .cat-backend:hover,
+    .cat-creative:hover, .cat-soft:hover, .cat-funny:hover { border-color: var(--black); }
+
+    /* legend */
+    .stack-legend {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 1.5rem;
+      flex-wrap: wrap;
+    }
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.68rem;
+      color: var(--gray);
+    }
+    .legend-dot {
+      width: 10px;
+      height: 10px;
+      border: 1px solid #ccc;
+      flex-shrink: 0;
+    }
+    .legend-dot.ai       { background: #fff; }
+    .legend-dot.frontend { background: #efefef; }
+    .legend-dot.backend  { background: #e4e4e4; }
+    .legend-dot.creative { background: #f7f5f2; }
+    .legend-dot.soft     { background: #e9e9e9; }
+    .legend-dot.funny    { background: #f0f0f0; }
+
+    .b-tag {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.58rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gray);
+      margin-bottom: 0.3rem;
+    }
+
+    .b-name {
+      font-family: 'Georgia', serif;
+      font-weight: 400;
+      line-height: 1.15;
+      color: var(--black);
+    }
+
+    /* span classes */
+    .s4 { grid-column: span 4; }
+    .s3 { grid-column: span 3; }
+    .s2 { grid-column: span 2; }
+    .s1 { grid-column: span 1; }
+
+    .s4 .b-name { font-size: clamp(1.5rem, 2.2vw, 2.1rem); }
+    .s3 .b-name { font-size: clamp(1.05rem, 1.5vw, 1.4rem); }
+    .s2 .b-name { font-size: clamp(0.85rem, 1.1vw, 1rem); }
+    .s1 .b-name { font-size: clamp(0.7rem, 0.9vw, 0.85rem); }
+
+    @media (max-width: 768px) {
+      .stack { padding: 4rem 1.5rem; }
+      .bento { grid-template-columns: repeat(6, 1fr); grid-auto-rows: minmax(65px, auto); }
+      .s4 { grid-column: span 6; }
+      .s3 { grid-column: span 3; }
+      .s2 { grid-column: span 2; }
+      .s1 { grid-column: span 2; }
+    }
+
+    /* FOOTER */
+    .footer {
+      min-height: 100vh;
+      padding: 6rem 4rem;
+      border-top: 1px solid #e8e8e8;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .footer-top { flex: 1; display: flex; flex-direction: column; justify-content: center; }
+
+    .footer-note {
+      font-family: 'Georgia', serif;
+      font-size: clamp(1.8rem, 3.5vw, 3.2rem);
+      font-weight: 400;
+      line-height: 1.25;
+      color: var(--black);
+      max-width: 800px;
+      margin-bottom: 3rem;
+      letter-spacing: -0.02em;
+    }
+
+    .footer-note span {
+      color: var(--gray);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-link {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.88rem;
+      color: var(--black);
+      text-decoration: none;
+      border-bottom: 1px solid #ddd;
+      padding-bottom: 2px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .footer-link:hover { border-color: var(--black); }
+
+    .footer-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding-top: 3rem;
+      border-top: 1px solid #e8e8e8;
+      margin-top: 4rem;
+    }
+
+    .footer-name {
+      font-family: 'Georgia', serif;
+      font-size: clamp(2.5rem, 5vw, 5rem);
+      font-weight: 400;
+      color: var(--black);
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+
+    .footer-meta {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      font-size: 0.72rem;
+      color: var(--gray);
+      text-align: right;
+      line-height: 1.8;
+    }
+
+    @media (max-width: 768px) {
+      .footer { padding: 4rem 1.5rem; min-height: auto; }
+      .footer-bottom { flex-direction: column; align-items: flex-start; gap: 1.5rem; }
+      .footer-meta { text-align: left; }
+    }
+
+    @media (max-width: 768px) {
+      nav {
+        padding: 1.25rem 1.5rem;
+        flex-wrap: wrap;
+        gap: 1rem;
+      }
+      .nav-links { gap: 1.5rem; }
+
+      .hero {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto;
+        padding: 1.5rem;
+        min-height: auto;
+        gap: 2rem;
+      }
+      .hero-left {
+        padding-right: 0;
+        padding-bottom: 0;
+        order: 2;
+      }
+      .hero-right {
+        order: 1;
+        height: 55vw;
+      }
+      .hero-photo { height: 55vw; }
+      .hero-headline { font-size: clamp(1.6rem, 6vw, 2.2rem); }
+
+    }
+
+    @media (max-width: 480px) {
+      .nav-links { gap: 1rem; }
+      .hero { padding: 1rem; }
+      .hero-right { height: 70vw; }
+      .hero-photo { height: 70vw; }
+
+      .about { padding: 3rem 1rem; }
+      .about-grid { grid-template-columns: 1fr; }
+      .about-images { flex-direction: row; height: 180px; }
+      .about-img-tall { flex: 1; height: 100%; }
+      .about-img-stack { flex: 1; flex-direction: row; gap: 0.5rem; }
+      .about-img-sm { flex: 1; height: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="anim-fade-in" style="animation-delay: 0.1s;">
+    <a class="nav-logo" href="#">abhishek.</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#work">Journey</a></li>
+      <li><a href="#stack">Stack</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-left">
+      <h1 class="hero-headline anim-fade-up" style="animation-delay: 0.3s;">
+        <span style="color:#bbb">Hi,</span><br>
+        <span style="color:#999">I'm</span> <span style="color:#111">Abhishek Choudhary,</span><br>
+        <span style="color:#111">Engineer</span> <span style="color:#aaa">by profession,</span><br>
+        <span style="color:#111">Curious</span> <span style="color:#ccc">by default.</span>
+      </h1>
+      <div class="hero-links anim-fade-up" style="animation-delay: 0.55s;">
+        <a href="https://linkedin.com/in/abhishek421" target="_blank">LinkedIn</a>
+        <span class="sep">—</span>
+        <a href="https://github.com/abhishek421" target="_blank">GitHub</a>
+        <span class="sep">—</span>
+        <a href="mailto:abhishek421choudhary@gmail.com">Email</a>
+      </div>
+    </div>
+
+    <div class="hero-right">
+      <div class="photo-container anim-slide-right" style="animation-delay: 0.5s;">
+        <img class="hero-photo" src="photo.png" alt="Abhishek Choudhary" />
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ABOUT -->
+  <section class="about" id="about">
+    <div class="about-label reveal">A bit about me</div>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p class="reveal" data-delay="100">
+          Grew up in too many cities to pick a favourite. Defense kid, so Kasauli, Mumbai, Chennai, Bangalore, Pune, Jaipur have all counted as home at some point. That kind of upbringing does something to you. You get comfortable with change. You stop needing roots to feel grounded.
+        </p>
+        <p class="reveal" data-delay="200">
+          Ask me my hobbies and I'll either say none or give you a list that doesn't end. Photography, filmmaking, sketching, UI design, bike rides, long drives, writing, movies. None of it fits the traditional hobby box. It's simpler: I just like making things. Any format, any medium.
+        </p>
+        <p class="reveal" data-delay="300">
+          I learned to code because I wanted to build things, not because I loved code. Turns out I was decent at it. But then AI happened and it felt like cheating in the best way. Build fast, break fast, ship. I was always a builder. Now I just have better tools.
+        </p>
+        <div class="highlight reveal" data-delay="400">
+          "I don't have a single hobby. I have one obsession: making things."
+        </div>
+      </div>
+
+      <div class="about-images reveal" data-delay="150">
+        <div class="about-img-tall">
+          <img src="hobbies.png" style="width:100%;height:100%;object-fit:contain;object-position:center;" alt="hobbies sketch" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- JOURNEY -->
+  <section class="journey" id="work">
+    <div class="journey-label reveal">The Journey</div>
+
+    <div class="journey-map" id="journeyMap">
+      <svg class="journey-svg" viewBox="0 0 1000 560" preserveAspectRatio="none" id="journeySvg">
+        <path class="journey-path-line" d="
+          M 80,80 C 200,40 420,40 590,80 C 720,110 800,50 940,80
+          C 980,80 980,180 940,280 C 920,330 820,310 720,300
+          C 600,290 550,280 480,280 C 360,280 310,310 230,300
+          C 130,290 60,280 60,280 C 20,280 20,380 80,480
+          C 120,510 280,510 420,500 C 560,490 680,480 780,480
+        "/>
+        <path class="journey-path-progress" id="pathProgress" d="
+          M 80,80 C 200,40 420,40 590,80 C 720,110 800,50 940,80
+          C 980,80 980,180 940,280 C 920,330 820,310 720,300
+          C 600,290 550,280 480,280 C 360,280 310,310 230,300
+          C 130,290 60,280 60,280 C 20,280 20,380 80,480
+          C 120,510 280,510 420,500 C 560,490 680,480 780,480
+        "/>
+      </svg>
+
+      <div class="m-node" style="left:8%;top:14%" data-id="0">
+        <span class="m-year">2001</span>
+        <div class="m-dot">1</div>
+        <span class="m-label">Arrived.</span>
+      </div>
+      <div class="m-node" style="left:33%;top:11%" data-id="1">
+        <span class="m-year">2010</span>
+        <div class="m-dot">2</div>
+        <span class="m-label">Discovered HTML.</span>
+      </div>
+      <div class="m-node" style="left:59%;top:14%" data-id="2">
+        <span class="m-year">2015</span>
+        <div class="m-dot">3</div>
+        <span class="m-label">First laptop.</span>
+      </div>
+      <div class="m-node" style="left:85%;top:11%" data-id="3">
+        <span class="m-year">2016</span>
+        <div class="m-dot">4</div>
+        <span class="m-label">Built offline YouTube.</span>
+      </div>
+      <div class="m-node" style="left:94%;top:50%" data-id="4">
+        <span class="m-year">2018</span>
+        <div class="m-dot">5</div>
+        <span class="m-label">BTech begins.</span>
+      </div>
+      <div class="m-node" style="left:72%;top:54%" data-id="5">
+        <span class="m-year">2021</span>
+        <div class="m-dot">6</div>
+        <span class="m-label">3 products, 1 year.</span>
+      </div>
+      <div class="m-node" style="left:48%;top:50%" data-id="6">
+        <span class="m-year">2022</span>
+        <div class="m-dot">7</div>
+        <span class="m-label">Joined FlytBase.</span>
+      </div>
+      <div class="m-node" style="left:23%;top:54%" data-id="7">
+        <span class="m-year">2023</span>
+        <div class="m-dot">8</div>
+        <span class="m-label">AI impersonated me.</span>
+      </div>
+      <div class="m-node" style="left:8%;top:86%" data-id="8">
+        <span class="m-year">2024</span>
+        <div class="m-dot">9</div>
+        <span class="m-label">First AI win.</span>
+      </div>
+      <div class="m-node" style="left:42%;top:89%" data-id="9">
+        <span class="m-year">2025</span>
+        <div class="m-dot">10</div>
+        <span class="m-label">3 wins. New chapter.</span>
+      </div>
+      <div class="m-node" style="left:78%;top:86%" data-id="10">
+        <span class="m-year">2026</span>
+        <div class="m-dot">11</div>
+        <span class="m-label">Still shipping.</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- DETAIL CARD -->
+  <div class="journey-card" id="journeyCard">
+    <button class="card-close" id="cardClose">✕</button>
+    <div class="card-label" id="cardLabel"></div>
+    <div class="card-title" id="cardTitle"></div>
+    <div class="card-body" id="cardBody"></div>
+  </div>
+
+  <!-- STACK -->
+  <section class="stack" id="stack">
+    <div class="stack-label reveal">The Stack</div>
+    <div class="bento reveal" data-delay="100">
+
+      <div class="b-card s4 cat-ai"><div class="b-tag">AI / LLM</div><div class="b-name">LangGraph</div></div>
+      <div class="b-card s3 cat-frontend"><div class="b-tag">Frontend</div><div class="b-name">React.js</div></div>
+      <div class="b-card s4 cat-soft"><div class="b-tag">Soft Skill</div><div class="b-name">Creative Thinking</div></div>
+      <div class="b-card s1 cat-backend"><div class="b-tag">Backend</div><div class="b-name">Git</div></div>
+      <div class="b-card s2 cat-frontend"><div class="b-tag">Frontend</div><div class="b-name">TypeScript</div></div>
+      <div class="b-card s3 cat-ai"><div class="b-tag">AI / LLM</div><div class="b-name">LangChain</div></div>
+      <div class="b-card s2 cat-backend"><div class="b-tag">Backend</div><div class="b-name">Python</div></div>
+      <div class="b-card s2 cat-creative"><div class="b-tag">Creative</div><div class="b-name">Photography</div></div>
+      <div class="b-card s1 cat-funny"><div class="b-tag">Real Skill</div><div class="b-name">Overthinking</div></div>
+      <div class="b-card s2 cat-ai"><div class="b-tag">AI / LLM</div><div class="b-name">Prompt Engineering</div></div>
+      <div class="b-card s2 cat-backend"><div class="b-tag">Backend</div><div class="b-name">Node.js</div></div>
+      <div class="b-card s3 cat-frontend"><div class="b-tag">Frontend</div><div class="b-name">TailwindCSS</div></div>
+      <div class="b-card s2 cat-ai"><div class="b-tag">AI / LLM</div><div class="b-name">OpenAI API</div></div>
+      <div class="b-card s2 cat-creative"><div class="b-tag">Creative</div><div class="b-name">Figma</div></div>
+      <div class="b-card s1 cat-funny"><div class="b-tag">Real Skill</div><div class="b-name">Sarcasm</div></div>
+      <div class="b-card s2 cat-frontend"><div class="b-tag">Frontend</div><div class="b-name">Angular</div></div>
+      <div class="b-card s2 cat-ai"><div class="b-tag">AI / LLM</div><div class="b-name">Anthropic API</div></div>
+      <div class="b-card s2 cat-backend"><div class="b-tag">Backend</div><div class="b-name">NestJS</div></div>
+      <div class="b-card s2 cat-ai"><div class="b-tag">AI / LLM</div><div class="b-name">ReAct Agents</div></div>
+      <div class="b-card s2 cat-creative"><div class="b-tag">Creative</div><div class="b-name">Video Editing</div></div>
+      <div class="b-card s1 cat-frontend"><div class="b-tag">Frontend</div><div class="b-name">Zustand</div></div>
+      <div class="b-card s2 cat-backend"><div class="b-tag">Backend</div><div class="b-name">FastAPI</div></div>
+      <div class="b-card s2 cat-ai"><div class="b-tag">AI / LLM</div><div class="b-name">RAG</div></div>
+      <div class="b-card s2 cat-creative"><div class="b-tag">Creative</div><div class="b-name">Branding</div></div>
+      <div class="b-card s1 cat-funny"><div class="b-tag">Real Skill</div><div class="b-name">Humour</div></div>
+      <div class="b-card s2 cat-backend"><div class="b-tag">Database</div><div class="b-name">PostgreSQL</div></div>
+      <div class="b-card s2 cat-frontend"><div class="b-tag">Frontend</div><div class="b-name">TanStack Query</div></div>
+      <div class="b-card s2 cat-ai"><div class="b-tag">AI / LLM</div><div class="b-name">Streaming</div></div>
+      <div class="b-card s2 cat-soft"><div class="b-tag">Soft Skill</div><div class="b-name">Team Leadership</div></div>
+      <div class="b-card s2 cat-creative"><div class="b-tag">Creative</div><div class="b-name">UI Design</div></div>
+      <div class="b-card s1 cat-frontend"><div class="b-tag">Frontend</div><div class="b-name">RxJS</div></div>
+      <div class="b-card s2 cat-backend"><div class="b-tag">Database</div><div class="b-name">MongoDB</div></div>
+      <div class="b-card s2 cat-ai"><div class="b-tag">AI / LLM</div><div class="b-name">Tool Use</div></div>
+      <div class="b-card s3 cat-soft"><div class="b-tag">Soft Skill</div><div class="b-name">Marketing</div></div>
+      <div class="b-card s2 cat-creative"><div class="b-tag">Creative</div><div class="b-name">Graphic Design</div></div>
+      <div class="b-card s1 cat-funny"><div class="b-tag">Real Skill</div><div class="b-name">Dark Mode Only</div></div>
+      <div class="b-card s2 cat-ai"><div class="b-tag">AI / LLM</div><div class="b-name">Agentic Memory</div></div>
+      <div class="b-card s2 cat-backend"><div class="b-tag">Backend</div><div class="b-name">GraphQL</div></div>
+      <div class="b-card s2 cat-creative"><div class="b-tag">Creative</div><div class="b-name">Canva</div></div>
+      <div class="b-card s1 cat-frontend"><div class="b-tag">Frontend</div><div class="b-name">Storybook</div></div>
+      <div class="b-card s2 cat-ai"><div class="b-tag">AI / LLM</div><div class="b-name">Function Calling</div></div>
+      <div class="b-card s2 cat-backend"><div class="b-tag">Cloud</div><div class="b-name">AWS</div></div>
+      <div class="b-card s2 cat-funny"><div class="b-tag">Real Skill</div><div class="b-name">Coffee Dependency</div></div>
+      <div class="b-card s2 cat-frontend"><div class="b-tag">Frontend</div><div class="b-name">Next.js</div></div>
+      <div class="b-card s2 cat-creative"><div class="b-tag">Creative</div><div class="b-name">Photoshop</div></div>
+      <div class="b-card s2 cat-soft"><div class="b-tag">Soft Skill</div><div class="b-name">Mentoring</div></div>
+      <div class="b-card s1 cat-backend"><div class="b-tag">Backend</div><div class="b-name">Docker</div></div>
+      <div class="b-card s2 cat-ai"><div class="b-tag">AI / LLM</div><div class="b-name">Vector Search</div></div>
+      <div class="b-card s2 cat-creative"><div class="b-tag">Creative</div><div class="b-name">Videography</div></div>
+      <div class="b-card s2 cat-funny"><div class="b-tag">Real Skill</div><div class="b-name">Late Night Builds</div></div>
+      <div class="b-card s1 cat-frontend"><div class="b-tag">Frontend</div><div class="b-name">JavaScript</div></div>
+      <div class="b-card s2 cat-backend"><div class="b-tag">Backend</div><div class="b-name">Socket.io</div></div>
+      <div class="b-card s2 cat-soft"><div class="b-tag">Soft Skill</div><div class="b-name">Product Thinking</div></div>
+      <div class="b-card s1 cat-ai"><div class="b-tag">AI / LLM</div><div class="b-name">Checkpointing</div></div>
+      <div class="b-card s2 cat-creative"><div class="b-tag">Creative</div><div class="b-name">Filmmaking</div></div>
+      <div class="b-card s1 cat-backend"><div class="b-tag">DevOps</div><div class="b-name">CI/CD</div></div>
+      <div class="b-card s2 cat-funny"><div class="b-tag">Real Skill</div><div class="b-name">Terminal &gt; GUI</div></div>
+      <div class="b-card s1 cat-frontend"><div class="b-tag">Frontend</div><div class="b-name">SCSS</div></div>
+      <div class="b-card s2 cat-backend"><div class="b-tag">Backend</div><div class="b-name">NX Monorepo</div></div>
+      <div class="b-card s1 cat-creative"><div class="b-tag">Creative</div><div class="b-name">Sketching</div></div>
+      <div class="b-card s2 cat-funny"><div class="b-tag">Real Skill</div><div class="b-name">Procrastination*</div></div>
+      <div class="b-card s1 cat-frontend"><div class="b-tag">Frontend</div><div class="b-name">Redux</div></div>
+      <div class="b-card s1 cat-backend"><div class="b-tag">Backend</div><div class="b-name">REST APIs</div></div>
+      <div class="b-card s1 cat-creative"><div class="b-tag">Creative</div><div class="b-name">Typography</div></div>
+      <div class="b-card s2 cat-funny"><div class="b-tag">Real Skill</div><div class="b-name">It works on my machine</div></div>
+      <div class="b-card s1 cat-frontend"><div class="b-tag">Frontend</div><div class="b-name">NGXS</div></div>
+      <div class="b-card s1 cat-backend"><div class="b-tag">Backend</div><div class="b-name">Kubernetes</div></div>
+      <div class="b-card s1 cat-creative"><div class="b-tag">Creative</div><div class="b-name">Color Theory</div></div>
+      <div class="b-card s1 cat-soft"><div class="b-tag">Soft Skill</div><div class="b-name">Communication</div></div>
+      <div class="b-card s1 cat-backend"><div class="b-tag">Backend</div><div class="b-name">GitHub</div></div>
+      <div class="b-card s1 cat-funny"><div class="b-tag">Real Skill</div><div class="b-name">Tab &gt; Spaces</div></div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer" id="contact">
+    <div class="footer-top">
+      <div class="footer-note reveal">
+        If you have a product idea that needs the right person to build it, a collab that sounds interesting, or just want to talk to someone who gets equally excited about what to build and how to build it <span>— I'd love to hear from you.</span>
+      </div>
+      <div class="footer-links reveal" data-delay="150">
+        <a class="footer-link" href="mailto:abhishek421choudhary@gmail.com">abhishek421choudhary@gmail.com</a>
+        <a class="footer-link" href="https://linkedin.com/in/abhishek421" target="_blank">LinkedIn</a>
+        <a class="footer-link" href="https://github.com/abhishek421" target="_blank">GitHub</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom reveal" data-delay="200">
+      <div class="footer-name">abhishek.</div>
+      <div class="footer-meta">
+        Jaipur, Rajasthan<br>
+        Open to freelance &amp; collabs<br>
+        &copy; 2026
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // scroll reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          const delay = entry.target.dataset.delay || 0;
+          setTimeout(() => entry.target.classList.add('revealed'), delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal').forEach((el, i) => {
+      if (!el.dataset.delay) el.dataset.delay = i * 80;
+      observer.observe(el);
+    });
+
+    // Journey path draw-on animation
+    const pathEl = document.getElementById('pathProgress');
+    if (pathEl) {
+      const len = pathEl.getTotalLength();
+      pathEl.style.strokeDasharray = len;
+      pathEl.style.strokeDashoffset = len;
+      const pathObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            pathEl.style.transition = 'stroke-dashoffset 2.2s cubic-bezier(0.22,1,0.36,1)';
+            pathEl.style.strokeDashoffset = 0;
+            pathObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      pathObserver.observe(document.getElementById('journeyMap'));
+    }
+
+    // Milestone data
+    const milestones = [
+      {
+        label: '2001',
+        title: 'Arrived.',
+        body: 'Born in Rajasthan. Defense kid. The journey begins — though I had absolutely no say in it.'
+      },
+      {
+        label: '2010',
+        title: 'HTML? What\'s that?',
+        body: 'Nine years old. Stumbled on HTML. Didn\'t fully get it but something clicked. First time I realised you could make things appear on a screen. That feeling didn\'t go away.'
+      },
+      {
+        label: '2015',
+        title: 'First laptop. Unlimited possibilities.',
+        body: 'Got my first laptop. Genuinely thought I was unstoppable. Turns out I was right, just had a delayed start.'
+      },
+      {
+        label: '2016',
+        title: 'Built something real.',
+        body: 'Built an offline home media center using just HTML and CSS. It hosted all local songs and videos and played them directly in the browser — like an offline YouTube. No tutorial. No help. Just figured it out.'
+      },
+      {
+        label: '2018',
+        title: 'BTech, Jaipur.',
+        body: 'Entered engineering. KV kid hits college. Curious about everything, certain about nothing. Good time to start building.'
+      },
+      {
+        label: '2021',
+        title: 'Three projects. One year.',
+        body: 'Learnt React (didn\'t get it), switched to Angular, switched back to React. Found a movie database with actual streamable links and built VinciPlay — a full Netflix-like OTT player. Also built Uncook (raw ingredient delivery, killed by COVID) and Entreship (internship platform that actually made money). Wild year.'
+      },
+      {
+        label: 'Aug 2022',
+        title: 'Graduated. Hired.',
+        body: 'Joined FlytBase. Drone management software. First real product engineering job — React, Angular, NestJS, whatever it took. Deep end. I swam.'
+      },
+      {
+        label: '2023',
+        title: 'ChatGPT launched. I went rogue.',
+        body: 'Built a WhatsApp AI agent that responded to my contacts as if it were me. Gave it my personality prompt. People didn\'t notice. Best prank I never got credit for.'
+      },
+      {
+        label: '2024',
+        title: 'First AI hackathon win.',
+        body: 'Won the internal AI hackathon at FlytBase. Built an AI-accessible design system — any AI coding agent could use it to build internal apps with a consistent theme. Design systems, but for agents.'
+      },
+      {
+        label: '2025',
+        title: 'Three wins. Three builds.',
+        body: 'Won three consecutive internal hackathons. Built an AI proposal doc generator using company media assets, a live UI analytics dashboard that generated its own next screen on every click, and an AI tagging pipeline with contextual image search for drone photos. Also left FlytBase. New chapter.'
+      },
+      {
+        label: '2026',
+        title: 'Building Ally. Building HiringDuck.',
+        body: 'Shipped Ally — an AI co-pilot for AllyOS that handles searching, data entry, reminders, and insights for a full CRM. Now building HiringDuck.com. Still shipping. Still breaking things.'
+      }
+    ];
+
+    // Milestone click
+    const card = document.getElementById('journeyCard');
+    const cardLabel = document.getElementById('cardLabel');
+    const cardTitle = document.getElementById('cardTitle');
+    const cardBody = document.getElementById('cardBody');
+    let activeNode = null;
+
+    document.querySelectorAll('.m-node').forEach(node => {
+      node.addEventListener('click', () => {
+        const id = parseInt(node.dataset.id);
+        const data = milestones[id];
+
+        if (activeNode === node) {
+          card.classList.remove('visible');
+          node.classList.remove('active');
+          activeNode = null;
+          return;
+        }
+
+        if (activeNode) activeNode.classList.remove('active');
+        node.classList.add('active');
+        activeNode = node;
+
+        cardLabel.textContent = data.label;
+        cardTitle.textContent = data.title;
+        cardBody.textContent = data.body;
+        card.classList.add('visible');
+      });
+    });
+
+    document.getElementById('cardClose').addEventListener('click', () => {
+      card.classList.remove('visible');
+      if (activeNode) { activeNode.classList.remove('active'); activeNode = null; }
+    });
+  </script>
+</body>
+</html>
